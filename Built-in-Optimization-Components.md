@@ -1,4 +1,4 @@
-AggressiveOptz offers the following optimization components off the shelf
+AggressiveOptz offers the following optimization components off the shelf:
 
 ## `aggressiveoptz:falling_block`
 Buffers falling block updates per chunk and reduces entity movements by instantly teleporting blocks to ground if too high.
