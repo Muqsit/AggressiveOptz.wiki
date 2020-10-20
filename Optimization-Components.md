@@ -1,0 +1,3 @@
+An optimization component is supposed to handle one kind of optimization. Each component is mapped to a unique identifier and can be enabled and disabled during runtime. Each component can be configured to enable on startup by setting the `enabled` field to `true` (or `false`) in `plugin_data/AggressiveOptz/components.json`.
+
+Plugin developers can register additional optimization components using `Loader::getApi()->getComponentFactory()->register("myplugin:item_entity_limiter", ItemEntityLimiterOptimizationComponent::class)` and enable it `Loader::getApi()->getComponentManager()->enable("myplugin:item_entity_limiter")`.
