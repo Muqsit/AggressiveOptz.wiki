@@ -1,5 +1,11 @@
 AggressiveOptz offers the following optimization components off the shelf:
 
+## `aggressiveoptz:break_vertically_supported_block`
+Few blocks (such as carpets) can be stacked vertically, despite requiring a solid block below for support. A tower of carpets can be broken at once by breaking the lowest block, causing server to be overloaded. This optimization component addresses the issue by automatically breaking the tower in one scan.
+| Config | Description | Values |
+| --- | --- | --- |
+| `blocks` | A list of blocks to apply this optimization on | **Default:** `["carpet"]`
+
 ## `aggressiveoptz:falling_block`
 Buffers falling block updates per chunk and reduces entity movements by instantly teleporting blocks to ground if too high.
 | Config | Description | Values |
@@ -10,11 +16,3 @@ Buffers falling block updates per chunk and reduces entity movements by instantl
 
 ## `aggressiveoptz:liquid_falling`
 Liquids flow instantly on vertical axis.
-
-## `aggressiveoptz:network_item`
-When a player holds an item in hand or changes their armor inventory, the server by default sends all other players the item's exact state including custom NBT tags. This bloats mob equipment packets with unwanted data in addition to a strenuous NBT encoding process.
-
-This optimization component strips all NBT tags from items during the broadcasting process, except for the tags that modify an item's render properties.
-Side effects of this optimization is that players will not be able to infer other players' armor and weapon name, lore, enchantments, custom nbt tags, etc. through texture packs.
-
-Well suited for RPG-like servers where armors, weapons, and other items feature long list of item lores and custom NBT tags.
